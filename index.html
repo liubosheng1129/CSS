@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 
+    charset 用来设置字符编码
+    UTF-8 可以防止中文乱码
+  -->
+    <meta charset="UTF-8" />
+
+    <!-- 
+    viewport 用来适配手机屏幕
+    width=device-width 表示页面宽度等于设备屏幕宽度
+    initial-scale=1.0 表示初始缩放比例为 1
+  -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 浏览器标签页标题 -->
+    <title>CSS 学习顺序跟练项目</title>
+
+    <!-- 引入外部 CSS 文件 -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <!-- 页面头部区域 -->
+    <header class="page-header">
+      <h1>CSS 学习顺序跟练项目</h1>
+      <p>从 CSS 基础语法开始，一步一步练习 CSS 核心知识点。</p>
+    </header>
+    <nav class="page-nav">
+      <a href="#syntax">1.css语法</a>
+      <a href="#cascade">2.css层叠</a>
+      <a href="#flow">3.文档流</a>
+    </nav>
+    <main class="container">
+      <section id="syntax" class="section-card">
+        <h2>1. CSS 基础语法</h2>
+
+        <p>CSS 的基本写法是：</p>
+
+        <pre><code>选择器 {
+  属性名: 属性值;
+}</code></pre>
+
+        <p class="syntax-demo">
+          这段文字通过 CSS 设置了颜色、背景、字号和圆角。
+        </p>
+
+        <p class="memory">
+          必须记忆：CSS 的语法是“选择器 + 大括号 + 属性名 + 冒号 + 属性值 +
+          分号”。
+        </p>
+      </section>
+      <!-- 
+      第二部分：CSS 层叠
+      层叠是 CSS 的核心特点
+    -->
+      <section id="cascade" class="section-card">
+        <h2>2. CSS 层叠</h2>
+
+        <p>
+          CSS 的 C 是 Cascading，意思是“层叠”。
+          多个样式可以同时作用到同一个元素上。
+        </p>
+
+        <!-- 
+        这个 p 同时有：
+        1. 标签选择器 p
+        2. class 选择器 .cascade-class
+        3. id 选择器 #cascade-id
+      -->
+        <p id="cascade-id" class="cascade-class">
+          这段文字同时受到标签选择器、class 选择器、id 选择器的影响。
+        </p>
+
+        <ul>
+          <li>样式层叠：同一个选择器可以多次写样式。</li>
+          <li>选择器层叠：多个选择器可以同时选中同一个元素。</li>
+          <li>文件层叠：一个 HTML 可以引入多个 CSS 文件。</li>
+        </ul>
+
+        <p class="memory">必须记忆：CSS 可以样式层叠、选择器层叠、文件层叠。</p>
+      </section>
+      <!-- 
+      第三部分：文档流
+      文档流就是元素默认排列方式
+    -->
+      <section id="flow" class="section-card">
+        <h2>3. 文档流 Normal Flow</h2>
+
+        <p>文档流就是 HTML 元素在页面中默认排列的规则。</p>
+
+        <h3>block 元素</h3>
+
+        <!-- 
+        div 默认是 block 元素
+        block 元素默认从上到下排列，独占一行
+      -->
+        <div class="flow-block">我是 block，我默认独占一行。</div>
+        <div class="flow-block">我也是 block，我会换到下一行。</div>
+
+        <h3>inline 元素</h3>
+
+        <p>
+          <!-- 
+          span 默认是 inline 元素
+          inline 元素默认从左到右排列
+        -->
+          <span class="flow-inline">我是 inline</span>
+          <span class="flow-inline">我也是 inline</span>
+          <span class="flow-inline">我们默认从左到右排列</span>
+        </p>
+
+        <p class="memory">
+          必须记忆：block 从上到下排列，inline 从左到右排列。
+        </p>
+      </section>
+      <!-- 
+      第四部分：block / inline / inline-block
+      重点：inline-block 既能横向排列，又能设置宽高
+    -->
+      <section id="display" class="section-card">
+        <h2>4. block、inline、inline-block</h2>
+
+        <p>
+          display 可以改变元素的显示方式。这里重点对比 inline 和 inline-block。
+        </p>
+
+        <h3>inline：默认从左到右排列，但 width 和 height 不明显生效</h3>
+
+        <!-- 
+        span 默认是 inline 元素
+        下面我们故意在 CSS 里给它设置 width 和 height
+        你会发现 inline 元素的宽高不按预期生效
+      -->
+        <p class="inline-demo">
+          <span>inline 1</span>
+          <span>inline 2</span>
+          <span>inline 3</span>
+        </p>
+
+        <h3>inline-block：从左到右排列，并且可以设置 width 和 height</h3>
+
+        <!-- 
+        这些 span 会在 CSS 中设置 display: inline-block
+        所以它们既能横向排列，又能设置宽高
+      -->
+        <p class="inline-block-demo">
+          <span>盒子 1</span>
+          <span>盒子 2</span>
+          <span>盒子 3</span>
+        </p>
+
+        <p class="memory">
+          必须记忆：inline 不能直接设置宽高；inline-block
+          可以横向排列，也可以设置宽高。
+        </p>
+      </section>
+      <!-- 
+      第五部分：overflow 溢出
+      当内容超过盒子的宽度或高度时，就会产生溢出
+    -->
+      <section id="overflow" class="section-card">
+        <h2>5. overflow 溢出</h2>
+
+        <p>overflow 用来控制内容超出容器时如何显示。</p>
+
+        <div class="overflow-list">
+          <!-- 默认值：溢出内容仍然显示 -->
+          <div class="overflow-box visible-box">
+            <strong>overflow: visible</strong>
+            <p>内容很多很多很多很多很多很多很多很多很多很多很多很多。</p>
+          </div>
+
+          <!-- 溢出隐藏 -->
+          <div class="overflow-box hidden-box">
+            <strong>overflow: hidden</strong>
+            <p>内容很多很多很多很多很多很多很多很多很多很多很多很多。</p>
+          </div>
+
+          <!-- 永远显示滚动条 -->
+          <div class="overflow-box scroll-box">
+            <strong>overflow: scroll</strong>
+            <p>内容很多很多很多很多很多很多很多很多很多很多很多很多。</p>
+          </div>
+
+          <!-- 超出时才显示滚动条 -->
+          <div class="overflow-box auto-box">
+            <strong>overflow: auto</strong>
+            <p>内容很多很多很多很多很多很多很多很多很多很多很多很多。</p>
+          </div>
+        </div>
+
+        <p class="memory">
+          必须记忆：visible 默认显示，hidden 隐藏溢出，scroll 永远滚动，auto
+          超出才滚动。
+        </p>
+      </section>
+      <!-- 
+      第六部分：盒模型
+      每个 HTML 元素都可以看成一个盒子
+      盒子由 content、padding、border、margin 组成
+    -->
+      <section id="box" class="section-card">
+        <h2>6. 盒模型</h2>
+
+        <p>
+          盒模型由四部分组成：
+          <code>content</code
+          >、<code>padding</code>、<code>border</code>、<code>margin</code>。
+        </p>
+
+        <ul>
+          <li><strong>content：</strong>内容区域，比如文字、图片。</li>
+          <li><strong>padding：</strong>内边距，内容和边框之间的距离。</li>
+          <li><strong>border：</strong>边框。</li>
+          <li><strong>margin：</strong>外边距，盒子和其他盒子之间的距离。</li>
+        </ul>
+
+        <div class="box-wrapper">
+          <!-- 
+          content-box：
+          width 只表示内容区宽度
+          实际=220+30*2+10*2=300px
+        -->
+          <div class="content-box-demo">
+            <h3>content-box</h3>
+            <p>width 只包含内容区。</p>
+          </div>
+
+          <!-- 
+          border-box：
+          width 包含 content + padding + border
+        -->
+          <div class="border-box-demo">
+            <h3>border-box</h3>
+            <p>width 包含 content + padding + border。</p>
+          </div>
+        </div>
+
+        <p class="memory">
+          必须记忆：content-box 的 width 只算内容；border-box 的 width 包含
+          content + padding + border。
+        </p>
+      </section>
+      <!-- 
+      第七部分：margin 合并
+      重点：垂直方向的 margin 有时不会相加，而是合并
+    -->
+      <section id="margin" class="section-card">
+        <h2>7. margin 合并</h2>
+
+        <p>
+          margin 合并指的是：两个垂直方向的 margin 可能会合并成一个 margin。
+        </p>
+
+        <h3>1. 兄弟元素 margin 合并</h3>
+
+        <!-- 
+        盒子 A 有 margin-bottom: 40px
+        盒子 B 有 margin-top: 30px
+
+        理论上你可能以为距离是 70px，
+        但实际可能只取较大的 40px。
+      -->
+        <div class="margin-a">盒子 A：margin-bottom: 40px</div>
+        <div class="margin-b">盒子 B：margin-top: 30px</div>
+
+        <p>观察：A 和 B 之间的距离，不一定是 40px + 30px。</p>
+
+        <h3>2. 父子元素 margin 合并</h3>
+
+        <!-- 
+        父元素没有 padding、border、overflow
+        子元素的 margin-top 可能会和父元素发生合并
+      -->
+        <div class="parent-collapse">
+          <div class="child-collapse">
+            子元素设置了 margin-top，有可能把父元素一起顶下来。
+          </div>
+        </div>
+
+        <h3>3. 阻止父子 margin 合并</h3>
+
+        <!-- 
+        父元素加 overflow: hidden
+        可以阻止父子 margin 合并
+      -->
+        <div class="parent-no-collapse">
+          <div class="child-collapse">
+            父元素加了 overflow: hidden，阻止了 margin 合并。
+          </div>
+        </div>
+
+        <p class="memory">
+          必须记忆：垂直方向 margin 可能合并；阻止父子 margin 合并可以用
+          padding、border、overflow:hidden、display:flex。
+        </p>
+      </section>
+      <!-- 
+      第八部分：position 定位
+      重点：relative、absolute、fixed、sticky
+    -->
+      <section id="position" class="section-card">
+        <h2>8. position 定位</h2>
+
+        <p>position 用来控制元素的定位方式。</p>
+
+        <ul>
+          <li><strong>static：</strong>默认值，元素在文档流中。</li>
+          <li>
+            <strong>relative：</strong>相对自身原来的位置偏移，不脱离文档流。
+          </li>
+          <li><strong>absolute：</strong>绝对定位，脱离文档流。</li>
+          <li><strong>fixed：</strong>固定定位，通常相对于浏览器窗口。</li>
+          <li><strong>sticky：</strong>粘性定位，滚动到某个位置后吸附。</li>
+        </ul>
+
+        <!-- 
+        position-area 设置 position: relative
+        这样里面的 absolute 元素就会以它为参考定位
+      -->
+        <div class="position-area">
+          <div class="normal-position">普通元素 static</div>
+          <div class="relative-position">relative：相对自己偏移</div>
+          <div class="absolute-position">absolute：相对父元素定位</div>
+        </div>
+
+        <p class="memory">
+          必须记忆：absolute 一般配合父元素 relative 使用；relative
+          不脱离文档流，absolute 会脱离文档流。
+        </p>
+      </section>
+      <!-- 
+      第九部分：float 布局
+      重点：float 会让元素浮动，父元素可能高度塌陷
+    -->
+      <section id="float" class="section-card">
+        <h2>9. float 布局</h2>
+
+        <p>
+          float 曾经常用于 PC 页面布局。现在实际项目中更多使用 flex 和 grid，但
+          float 仍然需要理解。
+        </p>
+
+        <!-- 
+        clearfix 用来清除浮动
+        如果父元素不清除浮动，可能无法正确包住浮动子元素
+      -->
+        <div class="float-parent clearfix">
+          <div class="float-item">float 1</div>
+          <div class="float-item">float 2</div>
+          <div class="float-item">float 3</div>
+        </div>
+
+        <p class="memory">
+          必须记忆：float 会影响文档流；父元素通常需要 clearfix 清除浮动。
+        </p>
+      </section>
+      <!-- 
+      第十部分：flex 布局
+      重点：flex 适合一维布局，也就是横向或纵向排列
+    -->
+      <section id="flex" class="section-card">
+        <h2>10. flex 布局</h2>
+
+        <p>
+          flex
+          是现在非常常用的布局方式，适合处理一维布局，比如横向排列、垂直居中、平均分布。
+        </p>
+
+        <!-- 
+        flex-demo 是 flex 容器
+        里面的 div 是 flex item
+      -->
+        <div class="flex-demo">
+          <div>flex 1</div>
+          <div>flex 2</div>
+          <div>flex 3</div>
+        </div>
+
+        <p class="memory">
+          必须记忆：display:flex、justify-content、align-items、flex-direction、flex-wrap。
+        </p>
+      </section>
+      <!-- 
+      第十一部分：grid 布局
+      重点：grid 适合二维布局，也就是同时控制行和列
+    -->
+      <section id="grid" class="section-card">
+        <h2>11. grid 布局</h2>
+
+        <p>grid 是二维布局工具，适合做九宫格、卡片列表、整体页面布局。</p>
+
+        <!-- 
+        grid-demo 是 grid 容器
+        里面的 div 会按照行和列进行排列
+      -->
+        <div class="grid-demo">
+          <div>1</div>
+          <div>2</div>
+          <div>3</div>
+          <div>4</div>
+          <div>5</div>
+          <div>6</div>
+        </div>
+
+        <p class="memory">必须记忆：一维布局用 flex，二维布局用 grid。</p>
+      </section>
+      <!-- 
+      第十二部分：单位和颜色
+      重点：px、em、rem、vw、vh，以及常见颜色写法
+    -->
+      <section id="unit-color" class="section-card">
+        <h2>12. 单位和颜色</h2>
+
+        <p>
+          CSS 常见单位包括
+          px、em、rem、vw、vh。常见颜色写法包括十六进制、rgb、rgba、hsl。
+        </p>
+
+        <h3>1. 单位演示</h3>
+
+        <div class="unit-demo">
+          <p class="px-demo">20px：固定像素单位。</p>
+          <p class="em-demo">1.5em：相对于当前元素或父元素字体大小。</p>
+          <p class="rem-demo">1.5rem：相对于 html 根元素字体大小。</p>
+          <div class="vw-demo">50vw：视口宽度的一半。</div>
+          <div class="vh-demo">10vh：视口高度的 10%。</div>
+        </div>
+
+        <h3>2. 颜色演示</h3>
+
+        <div class="color-demo">
+          <div class="color-one">#1677ff</div>
+          <div class="color-two">rgb()</div>
+          <div class="color-three">rgba()</div>
+          <div class="color-four">hsl()</div>
+        </div>
+
+        <p class="memory">
+          必须记忆：px 是固定像素；em 看当前字体；rem 看 html；vw 看视口宽度；vh
+          看视口高度。
+        </p>
+      </section>
+      <!-- 
+      第十三部分：transform 动画
+      重点：动画优先使用 transform，而不是 left/top
+    -->
+      <section id="animation" class="section-card">
+        <h2>13. transform 动画</h2>
+
+        <p>做动画时，推荐优先使用 transform，比如 translate、scale、rotate。</p>
+
+        <!-- 
+        鼠标放到 move-box 上
+        它会通过 transform 向右移动
+      -->
+        <div class="animation-area">
+          <div class="move-box">移动我</div>
+        </div>
+
+        <p class="memory">
+          必须记忆：transform: translate() 通常比频繁修改 left/top
+          更适合做动画。
+        </p>
+      </section>
+      <!-- 
+      第十四部分：border 调试法
+      重点：看不清元素范围时，加 border
+    -->
+      <section id="debug" class="section-card">
+        <h2>14. border 调试法</h2>
+
+        <p>当你不知道某个元素在哪里、占了多大空间时，可以临时给它加 border。</p>
+
+        <div class="debug-box">我被加了红色 border，用来观察盒子实际范围。</div>
+
+        <pre><code>* {
+  border: 1px solid red;
+}</code></pre>
+
+        <p class="memory">
+          必须记忆：CSS 的 border 调试法，相当于 JavaScript 的 console.log。
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
